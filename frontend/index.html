@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sorting App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Sorting Algorithm Visualizer</h1>
+
+<input type="file" id="csvFile"><br><br>
+
+<label>Select Column: </label>
+<input type="number" id="column"><br><br>
+
+<label>Choose Algorithm:</label>
+<label>Choose Algorithm:</label>
+<select id="algorithm">
+    <option value="1">Insertion Sort</option>
+    <option value="2">Shell Sort</option>
+    <option value="3">Merge Sort</option>
+    <option value="4">Quick Sort</option>
+    <option value="5">Heap Sort</option>
+</select><br><br>
+
+<button onclick="sendToBackend()">Sort Now</button>
+
+<button onclick="downloadSortedCSV()">Download Sorted CSV</button>
+
+
+<h2 id="time"></h2>
+<!--<pre id="result"></pre>-->
+
+<script src="script.js"></script>
+</body>
+</html>
