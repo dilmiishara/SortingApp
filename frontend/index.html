@@ -1,35 +1,132 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Sorting App</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Sorting Algorithm Performance Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        select, input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        button:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+        }
+
+        table {
+            width: 100%;
+            margin: 20px 0;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        #results {
+            margin-top: 30px;
+        }
+
+        .loading {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #dc3545;
+            background-color: #f8d7da;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+        }
+
+        .success {
+            color: #155724;
+            background-color: #d4edda;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
 </head>
 <body>
+<div class="container">
+    <h1>Sorting Algorithm Performance Analyzer</h1>
 
-<h1>Sorting Algorithm Visualizer</h1>
+    <div class="form-group">
+        <label for="csvFile">Upload CSV File:</label>
+        <input type="file" id="csvFile" accept=".csv">
+        <small style="color: #666;">Make sure your CSV has a header row and numeric columns</small>
+    </div>
 
-<input type="file" id="csvFile"><br><br>
+    <div class="form-group">
+        <label for="columnDropdown">Select Numeric Column to Sort:</label>
+        <select id="columnDropdown">
+            <option value="">-- Select a column --</option>
+        </select>
+    </div>
 
-<<label>Select Column: </label>
-<select id="columnDropdown"></select><br><br>
+    <button onclick="runAllAlgorithms()" id="sortButton">Run All Sorting Algorithms</button>
 
-<label>Choose Algorithm:</label>
-<label>Choose Algorithm:</label>
-<select id="algorithm">
-    <option value="1">Insertion Sort</option>
-    <option value="2">Shell Sort</option>
-    <option value="3">Merge Sort</option>
-    <option value="4">Quick Sort</option>
-    <option value="5">Heap Sort</option>
-</select><br><br>
-
-<button onclick="sendToBackend()">Sort Now</button>
-
-<button onclick="downloadSortedCSV()">Download Sorted CSV</button>
-
-
-<h2 id="time"></h2>
-<!--<pre id="result"></pre>-->
+    <div id="results"></div>
+</div>
 
 <script src="script.js"></script>
 </body>
